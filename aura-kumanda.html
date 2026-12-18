@@ -61,10 +61,12 @@ input[type=range]{flex:1;accent-color:var(--glow);height:44px;margin:0}
 </style>
 <section class="card">
 <div class="row"><span>Işık</span><button class="sw" id="pw" aria-pressed="false" aria-label="Işık aç/kapat"></button></div>
+<div class="row"><span>Projektör</span><button class="sw" id="pj" aria-pressed="true" aria-label="Projektör aç/kapat"></button></div>
+<div class="row"><span>Alt halka</span><button class="sw" id="co" aria-pressed="true" aria-label="Alt halka aç/kapat"></button></div>
 <div class="row"><span>Bölge</span><div class="seg" id="zn"><button data-v="1">İkisi</button><button data-v="3">Projektör</button><button data-v="2">Alt ışık</button></div></div>
 <div class="row"><label for="br">Parlaklık</label><input type="range" id="br" min="0" max="100" value="70"><output id="bro">70</output></div>
-<div class="row"><label for="wh">Beyazlık</label><input type="range" id="wh" min="0" max="100" value="0"><output id="who">–</output></div>
-<div class="row"><span>Hız</span><div class="seg" id="sp"><button data-v="1">Yavaş</button><button data-v="2">Orta</button><button data-v="3">Hızlı</button></div></div>
+<div class="row"><label for="wh">Renk seviyesi</label><input type="range" id="wh" min="0" max="100" value="0"><output id="who">–</output></div>
+<div class="row"><span>Hareket</span><div class="seg" id="sp"><button data-v="1">Az</button><button data-v="2">Orta</button><button data-v="3">Çok</button></div></div>
 </section>
 
 <style>
@@ -72,13 +74,20 @@ input[type=range]{flex:1;accent-color:var(--glow);height:44px;margin:0}
 .tiles button{height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px}
 .tiles i{width:24px;height:24px;border-radius:50%;pointer-events:none}
 .tiles span{pointer-events:none}
+#shows button,#hid button{height:56px}
 .pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
 .pal button{padding:0;aspect-ratio:1;min-height:0;border-radius:50%;border:2px solid rgba(255,255,255,.12)}
 #cc{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card2);margin-top:12px;padding:4px}
 </style>
 <section class="card"><h2>Temalar</h2><div class="tiles" id="th"></div></section>
-<section class="card"><h2>Özel renk</h2><div class="pal" id="pal"></div>
+<section class="card"><h2>Sabit renk</h2><div class="pal" id="pal"></div>
 <input type="color" id="cc" value="#ff0084" aria-label="Kendi rengini seç"></section>
+<section class="card"><h2>Kendi gösterilerimiz</h2>
+<div class="tiles" id="shows"></div>
+<div class="row" style="margin-top:8px"><label for="ss">Gösteri hızı</label><input type="range" id="ss" min="1" max="10" value="5"><output id="sso">5</output></div>
+<p style="color:var(--mute);font-size:13px;margin:6px 0 0">Gösteri sürerken bu sayfa açık ve ekran uyanık kalmalı. Durdurmak için aynı düğmeye tekrar bas.</p></section>
+<section class="card"><h2>Gizli efektler (deneme)</h2><div class="tiles" id="hid"></div>
+<p style="color:var(--mute);font-size:13px;margin:10px 0 0">Uygulamanın kodunda olan ama listede görünmeyen efektler. Hoparlör desteklemiyorsa "reddetti" yazar.</p></section>
 
 <style>
 .np b{display:block;font-size:17px}.np small{color:var(--mute);font-size:14px}
@@ -95,6 +104,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:12px;max-height:220px;ov
 <section class="card np"><small>Şu an çalıyor · Ses <span id="vol">–</span></small><b id="song">–</b><small id="art"></small></section>
 
 <details class="card"><summary>Gelişmiş ve deneyler</summary>
+<p style="color:var(--mute);font-size:14px;margin:12px 0 0">Uygulamanın Sabit tema için kendi hazır renkleri. Beyaz da aralarında olabilir.</p>
 <div class="tests" id="tests"></div>
 <button id="reset" style="width:100%;margin-top:8px">Varsayılan ayarlara dön</button>
 <div class="raw"><input id="raw" placeholder="AA33…" autocapitalize="characters" autocomplete="off" aria-label="Ham komut"><button id="rawb">Gönder</button></div>
@@ -109,12 +119,14 @@ const SVC='65786365-6c70-6f69-6e74-2e636f6d0000',
       TXU='65786365-6c70-6f69-6e74-2e636f6d0002',
       RXU='65786365-6c70-6f69-6e74-2e636f6d0001';
 // Kayıttan: tema kodu, ad, hoparlörün bildirdiği renk
-const THEMES=[[0x10,'Tema 1','00a1ff'],[0x11,'Tema 2','00aaff'],[0x12,'Tema 3','ffae00'],[0x13,'Tema 4','ffaa00'],[0x14,'Tema 5','ff1e00'],[0x15,'Özel','ff0084']];
+const THEMES=[[0x10,'Okyanus','00a1ff'],[0x11,'Kuzey ışığı','00aaff'],[0x12,'Çiçek','ffae00'],[0x13,'Gün doğumu','ffaa00'],[0x14,'Şömine','ff1e00'],[0x15,'Sabit','ff0084']];
 const PAL=['ff0084','ff4000','ff0400','2bff00','00ffa2','0073ff','bb00ff','ffffff'];
-const TESTS=[['Hız 0','AA3304004D0100'],['53 aç','AA330400530101'],['51 kapat','AA330400510100'],['56 kapat','AA330400560100']];
-const RESET=['AA3304004B0101','AA330400510101','AA330400530100','AA330400560101','AA3304004D0102','AA3305004C021552'];
+const TESTS=[1,2,3,4,5,6,7,8].map(i=>['Hazır renk '+i,'AA3308004F011554021500'.slice(0,20)+i.toString(16).padStart(2,'0')]);
+const HIDDEN=[[0x16,'Gravity'],[0x17,'Lightning'],[0x18,'Glitch'],[0x19,'Fire']];
+const SHOWS=[['loop','Renk döngüsü'],['breath','Nefes'],['disco','Disko'],['fire','Mum'],['sleep','Uyku (10 dk)'],['police','Çakar']];
+const RESET=['AA3304004B0101','AA330400510101','AA330400560101','AA3304004D0102','AA3305004C021552'];
 const $=i=>document.getElementById(i);
-const S={on:false,br:70,sp:2,th:0x12,rgb:'ffae00',custom:'ff0084',zn:1,wh:{}};
+const S={on:false,br:70,sp:2,th:0x12,rgb:'ffae00',custom:'ff0084',zn:1,wh:{},pj:true,co:true};
 let tx=null,q=Promise.resolve(),LOG=[],pend=false,tt;
 
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
@@ -142,6 +154,8 @@ function onFrame(f){
     if(t[0x4d])S.sp=t[0x4d][0][0];
     if(t[0x4f])S.th=t[0x4f][0][0];
     if(t[0x4b])S.zn=t[0x4b][0][0];
+    if(t[0x51])S.pj=!!t[0x51][0][0];
+    if(t[0x56])S.co=!!t[0x56][0][0];
     (t[0x4c]||[]).forEach(v=>{S.wh[v[0]]=v[1]});
     (t[0x54]||[]).forEach(v=>{const c=hex(v.slice(2,5)).replace(/ /g,'');if(v[0]===S.th)S.rgb=c;if(v[0]===0x15)S.custom=c});
     later();
@@ -168,22 +182,27 @@ function draw(){
   press('#sp button',b=>+b.dataset.v===S.sp);
   press('#zn button',b=>+b.dataset.v===S.zn);
   press('#th button',b=>+b.dataset.t===S.th);
+  press('#pj',()=>S.pj);press('#co',()=>S.co);
   const ci=document.querySelector('#th button[data-t="21"] i');if(ci)ci.style.background='#'+S.custom;
   $('cc').value='#'+S.custom;
 }
 
 $('th').innerHTML=THEMES.map(([c,n,h])=>`<button type="button" data-t="${c}" data-h="${h}" aria-pressed="false"><i style="background:#${h}"></i><span>${n}</span></button>`).join('');
 $('pal').innerHTML=PAL.map(h=>`<button type="button" data-h="${h}" style="background:#${h}" aria-label="Renk #${h}"></button>`).join('');
+$('hid').innerHTML=HIDDEN.map(([c,n])=>`<button type="button" data-t="${c}" aria-pressed="false"><span>${n}</span></button>`).join('');
+$('shows').innerHTML=SHOWS.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="false"><span>${n}</span></button>`).join('');
 $('tests').innerHTML=TESTS.map(([n],i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
 
 const on=(id,ev,f)=>$(id).addEventListener(ev,f);
 const btn=e=>e.target.closest('button');
-function theme(c,h){S.th=c;S.rgb=h;draw();set([0x4f,1,c,0x54,5,c,0xc0,...rgbB(h)])}
+function theme(c,h){stopShow();S.th=c;S.rgb=h;draw();set([0x4f,1,c,0x54,5,c,0xc0,...rgbB(h)])}
 on('th','click',e=>{const b=btn(e);if(!b)return;const c=+b.dataset.t;theme(c,c===0x15?S.custom:b.dataset.h)});
 function custom(h){S.custom=h;theme(0x15,h)}
 on('pal','click',e=>{const b=btn(e);if(b)custom(b.dataset.h)});
 let ct;on('cc','input',e=>{clearTimeout(ct);ct=setTimeout(()=>custom(e.target.value.slice(1)),150)});
-on('pw','click',()=>{S.on=!S.on;draw();set([0x99,1,S.on?1:0])});
+on('pw','click',()=>{stopShow();S.on=!S.on;draw();set([0x99,1,S.on?1:0])});
+on('pj','click',()=>{S.pj=!S.pj;draw();set([0x51,1,S.pj?1:0])});
+on('co','click',()=>{S.co=!S.co;draw();set([0x56,1,S.co?1:0])});
 on('zn','click',e=>{const b=btn(e);if(!b)return;S.zn=+b.dataset.v;draw();set([0x4b,1,S.zn])});
 on('sp','click',e=>{const b=btn(e);if(!b)return;S.sp=+b.dataset.v;draw();set([0x4d,1,S.sp])});
 let bt;on('br','input',e=>{S.br=+e.target.value;$('bro').textContent=S.br;$('hero').style.setProperty('--b',S.br/100);clearTimeout(bt);bt=setTimeout(()=>set([0x45,1,S.br]),120)});
@@ -195,6 +214,29 @@ on('rawb','click',()=>{
   if(h.length<8||h.length%2||!/^aa33/i.test(h))return toast('Sadece AA33 ile başlayan komutlar',1);
   const b=hx(h);if(b[2]!==b.length-3)return toast('Uzunluk baytı '+(b.length-3).toString(16).padStart(2,'0')+' olmalı',1);
   send(b)});
+on('hid','click',e=>{const b=btn(e);if(!b)return;stopShow();S.th=+b.dataset.t;draw();set([0x4f,1,S.th])});
+// Gösteriler: sayfa Sabit temada rengi ve parlaklığı zamanla değiştirir
+let show=null,timer=null,tick=0,busy=0,base=null;
+const hsv=(h,s=1,v=1)=>{const f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1))))};return [f(5),f(3),f(1)]};
+const toHex=a=>a.map(x=>x.toString(16).padStart(2,'0')).join('');
+function quick(tlv){if(!tx||busy>2)return;busy++;const b=frame(0x33,tlv);q=q.then(()=>tx.writeValueWithResponse(b)).catch(()=>{}).finally(()=>busy--)}
+function col(rgb){S.th=0x15;S.rgb=toHex(rgb);later();quick([0x4f,1,0x15,0x54,5,0x15,0xc0,...rgb])}
+function bri(v){S.br=v;later();quick([0x45,1,v])}
+function stopShow(){clearInterval(timer);timer=null;show=null;press('#shows button',()=>false);if(base){bri(base);base=null}}
+function step(){tick++;const sp=+$('ss').value;
+  if(show==='loop')col(hsv((tick*sp*3)%360));
+  else if(show==='breath')bri(Math.round(55+45*Math.sin(tick*sp/40)));
+  else if(show==='disco'){if(tick%Math.max(1,11-sp)===0)col(hsv(Math.floor(Math.random()*12)*30))}
+  else if(show==='fire'){bri(40+Math.floor(Math.random()*45));if(tick%4===0)col(hsv(15+Math.random()*25))}
+  else if(show==='police'){if(tick%Math.max(1,11-sp)===0)col(tick/Math.max(1,11-sp)%2?[255,0,0]:[0,40,255])}
+  else if(show==='sleep'){const left=Math.max(0,1-tick/(600000/150));bri(Math.round((base||70)*left));if(left===0){quick([0x99,1,0]);S.on=false;base=null;stopShow()}}
+}
+on('shows','click',e=>{const b=btn(e);if(!b)return;const k=b.dataset.k;const was=show===k;stopShow();if(was)return;
+  if(!tx)return toast('Bağlı değil: önce Bağlan\'a bas',1);
+  show=k;tick=0;base=S.br;press('#shows button',x=>x.dataset.k===k);
+  if(k==='fire')col([255,90,0]);if(k==='sleep')col([255,120,30]);
+  timer=setInterval(step,150);toast('Gösteri başladı: '+b.textContent)});
+on('ss','input',e=>$('sso').textContent=e.target.value);
 setInterval(()=>{const d=document.querySelector('details');if(d&&d.open)$('log').textContent=LOG.join('\n')},500);
 
 on('cn','click',async()=>{
