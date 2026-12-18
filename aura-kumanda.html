@@ -5,97 +5,102 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Kumanda</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0d12;--card:#151922;--line:#262c38;--ink:#eef1f6;--mute:#8b93a3;--glow:#00a1ff}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
+:root{color-scheme:dark;--bg:#0a0b0f;--card:#14161d;--card2:#1b1e27;--line:#252936;--ink:#f1f3f8;--mute:#8c93a4;--glow:#ffae00}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;cursor:pointer}
+button{min-height:44px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
 button:focus-visible,input:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
-main{max-width:560px;margin:0 auto;padding:16px 16px 40px}
-h2{font-size:15px;font-weight:600;color:var(--mute);margin:24px 0 10px}
+main{max-width:520px;margin:0 auto;padding:12px 16px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:14px}
+.card h2{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
+
 <style>
-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
-h1{font-size:32px;line-height:1.05;margin:4px 0}
-#st{font-size:14px;color:var(--mute)}
-#cn{background:var(--glow);color:#001;border:0;font-weight:700}
-.stage{position:relative;height:260px;margin:16px -16px 0;display:grid;place-items:center;overflow:hidden}
-.halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0,transparent 62%);opacity:calc(var(--b,.7)*.75);transition:opacity .3s;animation:pulse var(--d,3s) ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.12)}}
-.off .halo{opacity:0}
-svg{position:relative;width:170px}
+header{display:flex;align-items:center;gap:12px}
+header div{flex:1}
+h1{font-size:26px;line-height:1.1;margin:0}
+#st{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:6px}
+#st::before{content:"";width:8px;height:8px;border-radius:50%;background:#555}
+.on #st::before{background:#3ddc84}
+#cn{background:var(--ink);color:#000;border:0;font-weight:700;padding:0 18px}
+.on #cn{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
 </style>
-<header><div><h1>Aura Kumanda</h1><div id="st">Bağlı değil</div></div><button id="cn">Bağlan</button></header>
-<div class="stage" id="stage"><div class="halo"></div>
-<svg viewBox="0 0 170 230"><path d="M25 150 C20 60 45 12 85 12 C125 12 150 60 145 150 Z" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.35)" stroke-width="2"/><ellipse cx="85" cy="20" rx="22" ry="6" fill="none" stroke="rgba(255,255,255,.3)"/><path d="M50 150 C55 118 70 108 85 108 C100 108 115 118 120 150Z" fill="#1d212b"/><rect x="22" y="150" width="126" height="62" rx="14" fill="#191c24"/><text x="85" y="180" text-anchor="middle" font-size="8" fill="#666">harman/kardon</text></svg>
+<header id="hd"><div><h1>Aura Kumanda</h1><div id="st">Bağlı değil</div></div><button id="cn">Bağlan</button></header>
+
+<style>
+.hero{position:relative;height:250px;margin:8px -16px 0;display:grid;place-items:center;overflow:hidden}
+.g{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--glow) 0,transparent 65%);transition:opacity .3s}
+.g1{width:360px;height:300px;top:-40px;opacity:calc(var(--b,.7)*.7);animation:pulse var(--d,3s) ease-in-out infinite}
+.g2{width:300px;height:120px;bottom:28px;opacity:calc(var(--b,.7)*.55)}
+.z2 .g1,.z3 .g2,.off .g{opacity:0}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.hero svg{position:relative;width:150px}
+</style>
+<div class="hero" id="hero"><div class="g g1"></div><div class="g g2"></div>
+<svg viewBox="0 0 170 220"><path d="M25 150 C20 60 45 12 85 12 C125 12 150 60 145 150 Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.3)" stroke-width="2"/><ellipse cx="85" cy="22" rx="22" ry="6" fill="none" stroke="rgba(255,255,255,.25)"/><path d="M50 150 C55 118 70 108 85 108 C100 108 115 118 120 150Z" fill="#20232c"/><rect x="22" y="150" width="126" height="58" rx="14" fill="#16181f"/></svg>
 </div>
 
 <style>
-.row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px}
-.row label{flex:none;width:92px;color:var(--mute);font-size:15px}
-.row output{flex:none;width:40px;text-align:end;font-variant-numeric:tabular-nums}
-input[type=range]{flex:1;accent-color:var(--glow);height:44px}
-.sw{position:relative;width:60px;height:34px;border-radius:20px;padding:0;background:#2a303d;border:0;margin-inline-start:auto}
+.row{display:flex;align-items:center;gap:12px;min-height:48px}
+.row+.row{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+.row>label,.row>span{flex:none;width:84px;color:var(--mute);font-size:15px}
+.row output{flex:none;width:34px;text-align:end;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;accent-color:var(--glow);height:44px;margin:0}
+.sw{position:relative;width:58px;height:34px;border-radius:20px;padding:0;background:#2a2e3a;border:0;margin-inline-start:auto}
 .sw::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s}
-.sw[aria-pressed=true]{background:var(--glow)}.sw[aria-pressed=true]::after{left:30px}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;flex:1}
-.seg button[aria-pressed=true]{border-color:var(--glow);color:var(--glow)}
+.sw[aria-pressed=true]{background:var(--glow)}.sw[aria-pressed=true]::after{left:28px}
+.seg{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{padding:0 4px;font-size:14px}
+.seg button[aria-pressed=true],.tiles button[aria-pressed=true]{border-color:var(--glow);background:#232733;box-shadow:inset 0 0 0 1px var(--glow)}
 </style>
-<div class="row"><label for="pw">Işık</label><button class="sw" id="pw" aria-pressed="false" aria-label="Işık aç/kapat"></button></div>
+<section class="card">
+<div class="row"><span>Işık</span><button class="sw" id="pw" aria-pressed="false" aria-label="Işık aç/kapat"></button></div>
+<div class="row"><span>Bölge</span><div class="seg" id="zn"><button data-v="1">İkisi</button><button data-v="3">Projektör</button><button data-v="2">Alt ışık</button></div></div>
 <div class="row"><label for="br">Parlaklık</label><input type="range" id="br" min="0" max="100" value="70"><output id="bro">70</output></div>
-<div class="row"><label>Hız</label><div class="seg" id="sp"><button data-v="1">Yavaş</button><button data-v="2">Orta</button><button data-v="3">Hızlı</button></div></div>
+<div class="row"><label for="wh">Beyazlık</label><input type="range" id="wh" min="0" max="100" value="0"><output id="who">–</output></div>
+<div class="row"><span>Hız</span><div class="seg" id="sp"><button data-v="1">Yavaş</button><button data-v="2">Orta</button><button data-v="3">Hızlı</button></div></div>
+</section>
 
 <style>
-.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.themes button{height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px}
-.themes i{width:26px;height:26px;border-radius:50%;box-shadow:0 0 14px currentColor}
-.themes button[aria-pressed=true]{border-color:var(--glow);background:#1b2130}
-.pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:12px}
-.pal button{padding:0;aspect-ratio:1;min-height:36px;border-radius:50%;border:2px solid transparent}
-.pal button:focus-visible{border-color:#fff}
-#cc{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px;padding:4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles button{height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:14px}
+.tiles i{width:24px;height:24px;border-radius:50%;pointer-events:none}
+.tiles span{pointer-events:none}
+.pal{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.pal button{padding:0;aspect-ratio:1;min-height:0;border-radius:50%;border:2px solid rgba(255,255,255,.12)}
+#cc{display:block;width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card2);margin-top:12px;padding:4px}
 </style>
-<h2>Temalar</h2>
-<div class="themes" id="th"></div>
-<h2>Özel renk</h2>
-<div class="pal" id="pal"></div>
-<input type="color" id="cc" value="#ff0084" aria-label="Kendi rengini seç">
+<section class="card"><h2>Temalar</h2><div class="tiles" id="th"></div></section>
+<section class="card"><h2>Özel renk</h2><div class="pal" id="pal"></div>
+<input type="color" id="cc" value="#ff0084" aria-label="Kendi rengini seç"></section>
 
 <style>
-.exp{background:#1a1410;border:1px dashed #6b4a2a;border-radius:16px;padding:14px;margin-top:24px}
-.exp p{margin:0 0 10px;color:var(--mute);font-size:14px}
-.exp .seg{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
-.exp .row{background:transparent;border:0;padding:0;margin:8px 0 0}
-.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.tests button{font-size:14px;text-align:start;padding:6px 12px;line-height:1.3}
+.np b{display:block;font-size:17px}.np small{color:var(--mute);font-size:14px}
+details.card summary{cursor:pointer;color:var(--mute);font-size:15px;min-height:28px}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.tests button{font-size:14px}
+.raw{display:flex;gap:8px;margin-top:12px}
+.raw input{flex:1;min-height:44px;font-size:16px;background:#07080b;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+pre{white-space:pre-wrap;word-break:break-all;font-size:12px;max-height:220px;overflow:auto;background:#07080b;padding:10px;border-radius:10px;margin:12px 0 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#20232c;border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-size:14px;transition:.25s;max-width:90vw;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.bad{border-color:#ff7a6b;color:#ffb3aa}
 </style>
-<div class="exp">
-<h2 style="margin-top:0">Deney: mod baytı</h2>
-<p>Renk komutundaki bilinmeyen bayt (uygulama hep C0 gönderiyor). Değeri değiştirip özel rengi yeniden gönderir. Önce beyazı seç, sonra değerleri dene.</p>
-<div class="row"><label for="mb">Değer</label><input type="range" id="mb" min="0" max="255" value="192"><output id="mbo">C0</output></div>
-<div class="seg" id="mbp"><button data-v="0">00</button><button data-v="1">01</button><button data-v="64">40</button><button data-v="128">80</button><button data-v="255">FF</button></div>
-<h2>Mod denemeleri</h2>
-<p>Her birine bas, ışığa bak. Garip bir şey olursa en alttaki düğmeyle geri dön.</p>
+<section class="card np"><small>Şu an çalıyor · Ses <span id="vol">–</span></small><b id="song">–</b><small id="art"></small></section>
+
+<details class="card"><summary>Gelişmiş ve deneyler</summary>
 <div class="tests" id="tests"></div>
-<button id="reset" style="width:100%;margin-top:12px;border-color:#6b4a2a">Varsayılan ayarlara dön</button>
-</div>
-
-<style>
-.np{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:24px}
-.np b{display:block;font-size:17px}.np span{color:var(--mute);font-size:14px}
-details{margin-top:20px;color:var(--mute);font-size:14px}
-pre{white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto;background:#07080b;padding:10px;border-radius:10px}
-#err{color:#ff8a7a;font-size:15px;margin-top:12px}
-</style>
-<div class="np"><span>Şu an çalıyor · Ses <em id="vol">–</em></span><b id="song">–</b><span id="art"></span></div>
-<div id="err" role="alert"></div>
-<details><summary>Teknik kayıt</summary>
-<div class="row" style="margin-top:10px"><input id="raw" placeholder="AA33…" style="flex:1;min-height:44px;font-size:16px;background:#07080b;border:1px solid var(--line);border-radius:10px;padding:0 10px" autocapitalize="characters" autocomplete="off"><button id="rawb">Gönder</button></div>
-<pre id="log"></pre></details>
+<button id="reset" style="width:100%;margin-top:8px">Varsayılan ayarlara dön</button>
+<div class="raw"><input id="raw" placeholder="AA33…" autocapitalize="characters" autocomplete="off" aria-label="Ham komut"><button id="rawb">Gönder</button></div>
+<pre id="log"></pre>
+</details>
+<div id="toast" role="status"></div>
 </main>
 
 <script>
@@ -103,37 +108,41 @@ pre{white-space:pre-wrap;font-size:12px;max-height:240px;overflow:auto;backgroun
 const SVC='65786365-6c70-6f69-6e74-2e636f6d0000',
       TXU='65786365-6c70-6f69-6e74-2e636f6d0002',
       RXU='65786365-6c70-6f69-6e74-2e636f6d0001';
-// Yakalanan trafikten: tema kodu ve hoparlörün bildirdiği renk
-const THEMES=[[0x10,'Tema 1','00a1ff'],[0x11,'Tema 2','00aaff'],[0x12,'Tema 3','ffae00'],[0x13,'Tema 4','ffaa00'],[0x14,'Tema 5','ff1e00']];
+// Kayıttan: tema kodu, ad, hoparlörün bildirdiği renk
+const THEMES=[[0x10,'Tema 1','00a1ff'],[0x11,'Tema 2','00aaff'],[0x12,'Tema 3','ffae00'],[0x13,'Tema 4','ffaa00'],[0x14,'Tema 5','ff1e00'],[0x15,'Özel','ff0084']];
 const PAL=['ff0084','ff4000','ff0400','2bff00','00ffa2','0073ff','bb00ff','ffffff'];
+const TESTS=[['Hız 0','AA3304004D0100'],['53 aç','AA330400530101'],['51 kapat','AA330400510100'],['56 kapat','AA330400560100']];
+const RESET=['AA3304004B0101','AA330400510101','AA330400530100','AA330400560101','AA3304004D0102','AA3305004C021552'];
 const $=i=>document.getElementById(i);
-const S={on:false,br:70,sp:2,th:0x12,rgb:'ffae00',custom:'ff0084'};
-let tx=null,q=Promise.resolve();
+const S={on:false,br:70,sp:2,th:0x12,rgb:'ffae00',custom:'ff0084',zn:1,wh:{}};
+let tx=null,q=Promise.resolve(),LOG=[],pend=false,tt;
 
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
-let LOG=[];const log=m=>{LOG.unshift(new Date().toLocaleTimeString()+' '+m);LOG.length=Math.min(LOG.length,60)};
-setInterval(()=>{const d=document.querySelector('details');if(d&&d.open)$('log').textContent=LOG.join('\n')},500);
+const hx=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
 const rgbB=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
+function log(m){LOG.unshift(new Date().toLocaleTimeString()+' '+m);LOG.length=Math.min(LOG.length,80)}
+function toast(m,bad){const t=$('toast');t.textContent=m;t.className='show'+(bad?' bad':'');clearTimeout(tt);tt=setTimeout(()=>t.className='',1800)}
 
-// AA 33 <uzunluk> 00 <etiket uzunluk değer>...
-function frame(cmd,tlv){return new Uint8Array([0xaa,cmd,tlv.length+1,0,...tlv])}
-function send(bytes){
-  if(!tx){$('err').textContent='Bağlı değil: önce Bağlan\'a bas.';return}
-  q=q.then(()=>tx.writeValueWithResponse(bytes)).then(()=>log('→ '+hex(bytes))).catch(e=>{log('hata '+e);$('err').textContent='Komut gönderilemedi: '+e.message});
+// Çerçeve: AA <komut> <uzunluk> 00 <etiket uzunluk değer>...
+const frame=(cmd,tlv)=>new Uint8Array([0xaa,cmd,tlv.length+1,0,...tlv]);
+function send(b){
+  if(!tx){toast('Bağlı değil: önce Bağlan\'a bas',1);return}
+  q=q.then(()=>tx.writeValueWithResponse(b)).then(()=>log('→ '+hex(b))).catch(e=>{log('hata '+e);toast('Gönderilemedi: '+e.message,1)});
 }
 const set=tlv=>send(frame(0x33,tlv));
-const ask=c=>send(new Uint8Array([0xaa,c,0]));
 
-function parseTLV(p){const o={};let i=0;while(i+2<=p.length){const t=p[i],l=p[i+1];o[t]=o[t]||[];o[t].push(p.slice(i+2,i+2+l));i+=2+l}return o}
+function tlvs(p){const o={};let i=0;while(i+2<=p.length){const t=p[i],l=p[i+1];(o[t]=o[t]||[]).push(p.slice(i+2,i+2+l));i+=2+l}return o}
 const dec=new TextDecoder();
 function onFrame(f){
-  const cmd=f[1],len=f[2],p=f.slice(4,3+len);
-  const t=parseTLV(p);
+  const cmd=f[1],t=tlvs(f.slice(4,3+f[2]));
+  if(cmd===0x00){toast(f[3]===0x33&&f[4]===0?'Hoparlör onayladı ✓':'Hoparlör reddetti ('+hex(f.slice(3))+')',f[4]!==0);return}
   if(cmd===0x32){
     if(t[0x99])S.on=!!t[0x99][0][0];
     if(t[0x45])S.br=t[0x45][0][0];
     if(t[0x4d])S.sp=t[0x4d][0][0];
     if(t[0x4f])S.th=t[0x4f][0][0];
+    if(t[0x4b])S.zn=t[0x4b][0][0];
+    (t[0x4c]||[]).forEach(v=>{S.wh[v[0]]=v[1]});
     (t[0x54]||[]).forEach(v=>{const c=hex(v.slice(2,5)).replace(/ /g,'');if(v[0]===S.th)S.rgb=c;if(v[0]===0x15)S.custom=c});
     later();
   }else if(cmd===0x42){
@@ -147,65 +156,65 @@ function onNotify(e){
   let i=0;while(i+3<=b.length&&b[i]===0xaa){const n=b[i+2];onFrame(b.slice(i,i+3+n));i+=3+n}
 }
 
-let pend=false;function later(){if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;draw()})}}
+function later(){if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;draw()})}}
+const press=(sel,f)=>document.querySelectorAll(sel).forEach(b=>b.setAttribute('aria-pressed',f(b)));
 function draw(){
   document.documentElement.style.setProperty('--glow','#'+S.rgb);
-  const st=$('stage');st.classList.toggle('off',!S.on);
-  st.style.setProperty('--b',S.br/100);st.style.setProperty('--d',(6/Math.max(1,S.sp||1))+'s');
+  const h=$('hero');h.className='hero z'+S.zn+(S.on?'':' off');
+  h.style.setProperty('--b',S.br/100);h.style.setProperty('--d',(6/Math.max(1,S.sp||1))+'s');
   $('pw').setAttribute('aria-pressed',S.on);
   $('br').value=S.br;$('bro').textContent=S.br;
-  document.querySelectorAll('#sp button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.sp));
-  document.querySelectorAll('#th button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t===S.th));
+  const w=S.wh[S.th];$('wh').value=w??0;$('who').textContent=w??'–';
+  press('#sp button',b=>+b.dataset.v===S.sp);
+  press('#zn button',b=>+b.dataset.v===S.zn);
+  press('#th button',b=>+b.dataset.t===S.th);
+  const ci=document.querySelector('#th button[data-t="21"] i');if(ci)ci.style.background='#'+S.custom;
   $('cc').value='#'+S.custom;
 }
 
-$('th').innerHTML=THEMES.map(([c,n,h])=>`<button data-t="${c}" data-h="${h}"><i style="color:#${h};background:#${h}"></i>${n}</button>`).join('');
-$('pal').innerHTML=PAL.map(h=>`<button data-h="${h}" style="background:#${h}" aria-label="#${h}"></button>`).join('');
+$('th').innerHTML=THEMES.map(([c,n,h])=>`<button type="button" data-t="${c}" data-h="${h}" aria-pressed="false"><i style="background:#${h}"></i><span>${n}</span></button>`).join('');
+$('pal').innerHTML=PAL.map(h=>`<button type="button" data-h="${h}" style="background:#${h}" aria-label="Renk #${h}"></button>`).join('');
+$('tests').innerHTML=TESTS.map(([n],i)=>`<button type="button" data-i="${i}">${n}</button>`).join('');
 
-$('th').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  const c=+b.dataset.t;S.th=c;S.rgb=b.dataset.h;draw();set([0x4f,1,c,0x54,5,c,0xc0,...rgbB(b.dataset.h)])});
-let MB=0xc0;
-function custom(h){S.th=0x15;S.rgb=S.custom=h;draw();set([0x4f,1,0x15,0x54,5,0x15,MB,...rgbB(h)])}
-function setMB(v){MB=v;$('mb').value=v;$('mbo').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
-let mt;$('mb').addEventListener('input',e=>{setMB(+e.target.value);clearTimeout(mt);mt=setTimeout(()=>custom(S.custom),200)});
-$('mbp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setMB(+b.dataset.v);custom(S.custom)});
-const TESTS=[['Hız 0 (donsun mu?)','AA3304004D0100'],['53 aç','AA330400530101'],['4B = 02','AA3304004B0102'],['4B = 03','AA3304004B0103'],['4B = 00','AA3304004B0100'],['51 kapat','AA330400510100'],['56 kapat','AA330400560100'],['4C = 100','AA3305004C021564']];
-$('tests').innerHTML=TESTS.map(([n,h],i)=>`<button data-i="${i}">${n}</button>`).join('');
-const hx=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
-$('tests').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('err').textContent='';send(hx(TESTS[+b.dataset.i][1]))}});
-$('reset').addEventListener('click',()=>{['AA3304004B0101','AA330400510101','AA330400530100','AA330400560101','AA3304004D0102'].forEach(h=>send(hx(h)));setMB(0xc0)});
-// Ham komut: yalnızca ışık ayar komutlarına (AA 33) izin verir
-$('rawb').addEventListener('click',()=>{
+const on=(id,ev,f)=>$(id).addEventListener(ev,f);
+const btn=e=>e.target.closest('button');
+function theme(c,h){S.th=c;S.rgb=h;draw();set([0x4f,1,c,0x54,5,c,0xc0,...rgbB(h)])}
+on('th','click',e=>{const b=btn(e);if(!b)return;const c=+b.dataset.t;theme(c,c===0x15?S.custom:b.dataset.h)});
+function custom(h){S.custom=h;theme(0x15,h)}
+on('pal','click',e=>{const b=btn(e);if(b)custom(b.dataset.h)});
+let ct;on('cc','input',e=>{clearTimeout(ct);ct=setTimeout(()=>custom(e.target.value.slice(1)),150)});
+on('pw','click',()=>{S.on=!S.on;draw();set([0x99,1,S.on?1:0])});
+on('zn','click',e=>{const b=btn(e);if(!b)return;S.zn=+b.dataset.v;draw();set([0x4b,1,S.zn])});
+on('sp','click',e=>{const b=btn(e);if(!b)return;S.sp=+b.dataset.v;draw();set([0x4d,1,S.sp])});
+let bt;on('br','input',e=>{S.br=+e.target.value;$('bro').textContent=S.br;$('hero').style.setProperty('--b',S.br/100);clearTimeout(bt);bt=setTimeout(()=>set([0x45,1,S.br]),120)});
+let wt;on('wh','input',e=>{const v=+e.target.value;S.wh[S.th]=v;$('who').textContent=v;clearTimeout(wt);wt=setTimeout(()=>set([0x4c,2,S.th,v]),150)});
+on('tests','click',e=>{const b=btn(e);if(b)send(hx(TESTS[+b.dataset.i][1]))});
+on('reset','click',()=>RESET.forEach(h=>send(hx(h))));
+on('rawb','click',()=>{
   const h=$('raw').value.replace(/[^0-9a-f]/gi,'');
-  if(h.length<8||h.length%2||!/^aa33/i.test(h)){$('err').textContent='Sadece AA33 ile başlayan, çift sayıda hex karakter gönderilebilir.';return}
-  const b=Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
-  if(b[2]!==b.length-3){$('err').textContent='Uzunluk baytı tutmuyor: '+(b.length-3).toString(16).padStart(2,'0')+' olmalı.';return}
-  $('err').textContent='';send(b)});
-$('pal').addEventListener('click',e=>{const b=e.target.closest('button');if(b)custom(b.dataset.h)});
-let ct;$('cc').addEventListener('input',e=>{clearTimeout(ct);ct=setTimeout(()=>custom(e.target.value.slice(1)),150)});
-$('pw').addEventListener('click',()=>{S.on=!S.on;draw();set([0x99,1,S.on?1:0])});
-let bt;$('br').addEventListener('input',e=>{S.br=+e.target.value;$('bro').textContent=S.br;$('stage').style.setProperty('--b',S.br/100);
-  clearTimeout(bt);bt=setTimeout(()=>set([0x45,1,S.br]),120)});
-$('sp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.sp=+b.dataset.v;draw();set([0x4d,1,S.sp])});
+  if(h.length<8||h.length%2||!/^aa33/i.test(h))return toast('Sadece AA33 ile başlayan komutlar',1);
+  const b=hx(h);if(b[2]!==b.length-3)return toast('Uzunluk baytı '+(b.length-3).toString(16).padStart(2,'0')+' olmalı',1);
+  send(b)});
+setInterval(()=>{const d=document.querySelector('details');if(d&&d.open)$('log').textContent=LOG.join('\n')},500);
 
-$('cn').addEventListener('click',async()=>{
-  $('err').textContent='';
-  if(!navigator.bluetooth){$('err').textContent='Bu tarayıcı Bluetooth desteklemiyor. iPhone\'da Bluefy ile, bilgisayarda Chrome ile aç.';return}
+on('cn','click',async()=>{
+  if(tx)return;
+  if(!navigator.bluetooth)return toast('Bu tarayıcıda Bluetooth yok. iPhone\'da Bluefy ile aç.',1);
   try{
-    $('st').textContent='Hoparlör aranıyor…';
+    $('st').textContent='Aranıyor…';
     const d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'Aura'}],optionalServices:[SVC]});
-    d.addEventListener('gattserverdisconnected',()=>{tx=null;$('st').textContent='Bağlantı koptu';$('cn').textContent='Bağlan'});
-    const g=await d.gatt.connect();
-    const s=await g.getPrimaryService(SVC);
+    d.addEventListener('gattserverdisconnected',()=>{tx=null;$('hd').className='';$('st').textContent='Bağlantı koptu';$('cn').textContent='Bağlan'});
+    const s=await (await d.gatt.connect()).getPrimaryService(SVC);
     tx=await s.getCharacteristic(TXU);
     const rx=await s.getCharacteristic(RXU);
     rx.addEventListener('characteristicvaluechanged',onNotify);
     await rx.startNotifications();
-    $('st').textContent='Bağlı: '+(d.name||'Aura Studio 5');$('cn').textContent='Bağlı';
-    ask(0x31);ask(0x41);
-  }catch(e){$('st').textContent='Bağlı değil';$('err').textContent=e.message;log('hata '+e)}
+    $('hd').className='on';$('st').textContent=d.name||'Aura Studio 5';$('cn').textContent='Bağlı';
+    send(hx('aa3100'));send(hx('aa4100'));
+  }catch(e){$('st').textContent='Bağlı değil';toast(e.message,1);log('hata '+e)}
 });
 draw();
+globalThis.__aura={onNotify,frame,S,setTx:t=>tx=t};
 }
 </script>
 </body>
