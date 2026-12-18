@@ -4,12 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aura Kumanda</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0b0d12;--card:#151922;--line:#262c38;--ink:#eef1f6;--mute:#8b93a3;--glow:#00a1ff}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
@@ -26,7 +24,7 @@ h1{font-size:32px;line-height:1.05;margin:4px 0}
 #st{font-size:14px;color:var(--mute)}
 #cn{background:var(--glow);color:#001;border:0;font-weight:700}
 .stage{position:relative;height:260px;margin:16px -16px 0;display:grid;place-items:center;overflow:hidden}
-.halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0,transparent 62%);opacity:calc(var(--b,.7)*.75);filter:blur(10px);transition:background .4s,opacity .3s;animation:pulse calc(6s / var(--s,2)) ease-in-out infinite}
+.halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,var(--glow) 0,transparent 62%);opacity:calc(var(--b,.7)*.75);transition:opacity .3s;animation:pulse var(--d,3s) ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.12)}}
 .off .halo{opacity:0}
 svg{position:relative;width:170px}
@@ -72,12 +70,18 @@ input[type=range]{flex:1;accent-color:var(--glow);height:44px}
 .exp p{margin:0 0 10px;color:var(--mute);font-size:14px}
 .exp .seg{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
 .exp .row{background:transparent;border:0;padding:0;margin:8px 0 0}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tests button{font-size:14px;text-align:start;padding:6px 12px;line-height:1.3}
 </style>
 <div class="exp">
 <h2 style="margin-top:0">Deney: mod baytı</h2>
 <p>Renk komutundaki bilinmeyen bayt (uygulama hep C0 gönderiyor). Değeri değiştirip özel rengi yeniden gönderir. Önce beyazı seç, sonra değerleri dene.</p>
 <div class="row"><label for="mb">Değer</label><input type="range" id="mb" min="0" max="255" value="192"><output id="mbo">C0</output></div>
 <div class="seg" id="mbp"><button data-v="0">00</button><button data-v="1">01</button><button data-v="64">40</button><button data-v="128">80</button><button data-v="255">FF</button></div>
+<h2>Mod denemeleri</h2>
+<p>Her birine bas, ışığa bak. Garip bir şey olursa en alttaki düğmeyle geri dön.</p>
+<div class="tests" id="tests"></div>
+<button id="reset" style="width:100%;margin-top:12px;border-color:#6b4a2a">Varsayılan ayarlara dön</button>
 </div>
 
 <style>
@@ -107,13 +111,14 @@ const S={on:false,br:70,sp:2,th:0x12,rgb:'ffae00',custom:'ff0084'};
 let tx=null,q=Promise.resolve();
 
 const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ');
-const log=m=>{const l=$('log');l.textContent=(new Date().toLocaleTimeString()+' '+m+'\n'+l.textContent).slice(0,6000)};
+let LOG=[];const log=m=>{LOG.unshift(new Date().toLocaleTimeString()+' '+m);LOG.length=Math.min(LOG.length,60)};
+setInterval(()=>{const d=document.querySelector('details');if(d&&d.open)$('log').textContent=LOG.join('\n')},500);
 const rgbB=h=>[0,2,4].map(i=>parseInt(h.slice(i,i+2),16));
 
 // AA 33 <uzunluk> 00 <etiket uzunluk değer>...
 function frame(cmd,tlv){return new Uint8Array([0xaa,cmd,tlv.length+1,0,...tlv])}
 function send(bytes){
-  if(!tx)return;
+  if(!tx){$('err').textContent='Bağlı değil: önce Bağlan\'a bas.';return}
   q=q.then(()=>tx.writeValueWithResponse(bytes)).then(()=>log('→ '+hex(bytes))).catch(e=>{log('hata '+e);$('err').textContent='Komut gönderilemedi: '+e.message});
 }
 const set=tlv=>send(frame(0x33,tlv));
@@ -130,7 +135,7 @@ function onFrame(f){
     if(t[0x4d])S.sp=t[0x4d][0][0];
     if(t[0x4f])S.th=t[0x4f][0][0];
     (t[0x54]||[]).forEach(v=>{const c=hex(v.slice(2,5)).replace(/ /g,'');if(v[0]===S.th)S.rgb=c;if(v[0]===0x15)S.custom=c});
-    draw();
+    later();
   }else if(cmd===0x42){
     if(t[0x42])$('vol').textContent=t[0x42][0][0];
     if(t[0x44])$('song').textContent=dec.decode(t[0x44][0]);
@@ -142,10 +147,11 @@ function onNotify(e){
   let i=0;while(i+3<=b.length&&b[i]===0xaa){const n=b[i+2];onFrame(b.slice(i,i+3+n));i+=3+n}
 }
 
+let pend=false;function later(){if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;draw()})}}
 function draw(){
   document.documentElement.style.setProperty('--glow','#'+S.rgb);
   const st=$('stage');st.classList.toggle('off',!S.on);
-  st.style.setProperty('--b',S.br/100);st.style.setProperty('--s',S.sp);
+  st.style.setProperty('--b',S.br/100);st.style.setProperty('--d',(6/Math.max(1,S.sp||1))+'s');
   $('pw').setAttribute('aria-pressed',S.on);
   $('br').value=S.br;$('bro').textContent=S.br;
   document.querySelectorAll('#sp button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===S.sp));
@@ -163,6 +169,11 @@ function custom(h){S.th=0x15;S.rgb=S.custom=h;draw();set([0x4f,1,0x15,0x54,5,0x1
 function setMB(v){MB=v;$('mb').value=v;$('mbo').textContent=v.toString(16).toUpperCase().padStart(2,'0')}
 let mt;$('mb').addEventListener('input',e=>{setMB(+e.target.value);clearTimeout(mt);mt=setTimeout(()=>custom(S.custom),200)});
 $('mbp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setMB(+b.dataset.v);custom(S.custom)});
+const TESTS=[['Hız 0 (donsun mu?)','AA3304004D0100'],['53 aç','AA330400530101'],['4B = 02','AA3304004B0102'],['4B = 03','AA3304004B0103'],['4B = 00','AA3304004B0100'],['51 kapat','AA330400510100'],['56 kapat','AA330400560100'],['4C = 100','AA3305004C021564']];
+$('tests').innerHTML=TESTS.map(([n,h],i)=>`<button data-i="${i}">${n}</button>`).join('');
+const hx=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+$('tests').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('err').textContent='';send(hx(TESTS[+b.dataset.i][1]))}});
+$('reset').addEventListener('click',()=>{['AA3304004B0101','AA330400510101','AA330400530100','AA330400560101','AA3304004D0102'].forEach(h=>send(hx(h)));setMB(0xc0)});
 // Ham komut: yalnızca ışık ayar komutlarına (AA 33) izin verir
 $('rawb').addEventListener('click',()=>{
   const h=$('raw').value.replace(/[^0-9a-f]/gi,'');
